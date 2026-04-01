@@ -1,5 +1,12 @@
 # Project Instructions
 
+## Five Core Tenets (from ECC Philosophy)
+1. **Agent-First** - Delegate tasks to appropriate specialist skills/agents immediately
+2. **Test-Driven** - Establish or update tests BEFORE implementation
+3. **Security-First** - Safeguard inputs, credentials, and defensive configurations
+4. **Immutability** - Favor clear state changes over direct modification
+5. **Plan Before Execute** - Decompose complex modifications into structured steps
+
 ## Development Philosophy
 - Write simple, readable code. No premature abstraction.
 - Replace, don't deprecate. Remove old code instead of wrapping it.
@@ -31,21 +38,28 @@
 - Test behavior, not implementation.
 - Use real dependencies where possible. Mock only external services.
 - Name tests descriptively: `test_should_return_error_when_input_invalid`
+- 80%+ test coverage minimum. 100% for financial/auth/security code.
+- Test edge cases: null/undefined, empty collections, invalid types, boundary values, error paths.
 
 ## Security
-- Never commit secrets, tokens, or credentials.
+- Never commit secrets, tokens, or credentials. ALWAYS use env vars or secret manager.
 - Validate all user input at system boundaries.
 - Use parameterized queries for databases.
 - Follow OWASP Top 10 guidelines.
+- Check: hardcoded credentials, SQL injection, XSS, path traversal, CSRF, auth bypasses.
+- Never use `--no-verify` to skip git hooks.
+
+## Skill Selection Protocol
+IMPORTANT: Before executing ANY task, check the available skills below and use the most appropriate one.
+If a skill matches the task, invoke it FIRST before doing manual work.
 
 ## Available Skills
-- `/code-review` - Multi-perspective code review
-- `/fix-issue [number]` - Fix a GitHub issue end-to-end
-- `/deep-research [topic]` - Thorough codebase research
-- `/explain-code` - Explain code with diagrams
-- `/tdd-cycle` - Test-driven development workflow
-- `/security-scan` - OWASP security audit
-- `/refactor` - Smart refactoring with safety checks
-- `/api-scaffold [name]` - Scaffold REST API endpoints
-- `/git-workflow` - Automated git workflow
-- `/performance-audit` - Performance analysis and optimization
+- `/code-review` - Multi-perspective code review (architecture, security, performance, quality)
+- `/deep-research [topic]` - Thorough multi-agent codebase research
+- `/explain-code` - Explain code with visual diagrams and step-by-step walkthroughs
+- `/security-scan` - OWASP Top 10 security audit
+- `/refactor` - Smart refactoring with safety checks and test verification
+- `/performance-audit` - Performance analysis and optimization recommendations
+- `/simplify` - Review changed code for reuse, quality, efficiency
+- `/rewrite-prompt` - Rewrite unclear prompts for clarity and precision
+- `/claude-api` - Build apps with Claude API or Anthropic SDK

@@ -1,6 +1,8 @@
 # Claude Code Config
 
-Best-practice configuration for Claude Code CLI with 10 production-ready skills, context-aware rules, and safety hooks.
+Best-practice configuration for Claude Code CLI with production-ready skills, context-aware rules, safety hooks, and ECC-inspired governance.
+
+Based on [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) - battle-tested over 10+ months of daily AI-assisted development.
 
 ## Quick Install
 
@@ -14,20 +16,33 @@ git clone https://github.com/techsoft0212/claude-code-config.git
 cd claude-code-config && bash install.sh
 ```
 
-## Skills (10)
+## 5 Core Tenets
+
+| # | Tenet | Description |
+|---|-------|-------------|
+| 1 | **Agent-First** | Delegate tasks to appropriate specialist skills/agents immediately |
+| 2 | **Test-Driven** | Establish or update tests BEFORE implementation |
+| 3 | **Security-First** | Safeguard inputs, credentials, and defensive configurations |
+| 4 | **Immutability** | Favor clear state changes over direct modification |
+| 5 | **Plan Before Execute** | Decompose complex modifications into structured steps |
+
+## Skills (9)
 
 | Skill | Command | Description |
 |-------|---------|-------------|
 | Code Review | `/code-review` | Multi-perspective review (architecture, security, performance, quality) |
-| Fix Issue | `/fix-issue [#]` | Fix GitHub issue end-to-end with tests |
-| Deep Research | `/deep-research [topic]` | Thorough codebase exploration with diagrams |
+| Deep Research | `/deep-research [topic]` | Thorough codebase exploration with multi-agent analysis |
 | Explain Code | `/explain-code` | Visual explanations with analogies and ASCII diagrams |
-| TDD Cycle | `/tdd-cycle [feature]` | Red/Green/Refactor test-driven development |
 | Security Scan | `/security-scan` | OWASP Top 10 vulnerability audit |
 | Refactor | `/refactor [target]` | Smart refactoring with test verification |
-| API Scaffold | `/api-scaffold [name]` | Generate CRUD endpoints, validation, tests |
-| Git Workflow | `/git-workflow [type/desc]` | Branch, commit, and PR automation |
 | Performance Audit | `/performance-audit` | N+1 queries, memory leaks, bundle size analysis |
+| Simplify | `/simplify` | Review changed code for reuse, quality, efficiency |
+| Rewrite Prompt | `/rewrite-prompt` | Rewrite unclear prompts for clarity and precision |
+| Claude API | `/claude-api` | Build apps with Claude API or Anthropic SDK |
+
+## Skill Selection Protocol
+
+Claude will **automatically check for matching skills** before executing any task. If a skill matches, it is invoked FIRST before doing manual work.
 
 ## Context-Aware Rules (4)
 
@@ -56,33 +71,33 @@ Pre-configured `settings.json` with:
 ## Structure
 
 ```
+CLAUDE.md                      # Global rules (5 Tenets + Skill Protocol)
 .claude/
-├── settings.json          # Permissions, hooks, model config
-├── skills/
-│   ├── code-review/       # Multi-perspective code review
-│   ├── fix-issue/         # GitHub issue fixer
-│   ├── deep-research/     # Codebase research
-│   ├── explain-code/      # Code explainer
-│   ├── tdd-cycle/         # Test-driven development
-│   ├── security-scan/     # OWASP security audit
-│   ├── refactor/          # Smart refactoring
-│   ├── api-scaffold/      # REST API generator
-│   ├── git-workflow/      # Git automation
-│   └── performance-audit/ # Performance analyzer
-├── rules/
-│   ├── testing.md         # Testing conventions
-│   ├── api-development.md # API design rules
-│   ├── frontend.md        # Frontend/React rules
-│   └── devops.md          # DevOps/Docker/CI rules
-└── hooks/
-    ├── block-destructive.sh  # Safety guard
-    └── log-commands.sh       # Command logger
+  settings.json                # Permissions, hooks, model config
+  skills/
+    code-review/SKILL.md
+    deep-research/SKILL.md
+    explain-code/SKILL.md
+    security-scan/SKILL.md
+    refactor/SKILL.md
+    performance-audit/SKILL.md
+    rewrite-prompt/SKILL.md
+    tdd-cycle/SKILL.md
+    api-scaffold/SKILL.md
+  rules/
+    testing.md
+    api-development.md
+    frontend.md
+    devops.md
+  hooks/
+    block-destructive.sh
+    log-commands.sh
 ```
 
 ## Uninstall
 
 ```bash
-rm -rf ~/.claude/skills ~/.claude/rules ~/.claude/hooks
+rm -rf ~/.claude/skills ~/.claude/rules ~/.claude/hooks ~/.claude/CLAUDE.md
 ```
 
 ## License
